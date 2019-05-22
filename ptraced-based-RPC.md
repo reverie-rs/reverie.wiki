@@ -6,8 +6,8 @@ state, it should be possible for the tracer to inject function calls, for
 instance, in GDB, we can call the inferior's regular functions by *call*
 command.
 
-To clarify, In most cases, the rpc is started by the tracer, calling 
-functions inside the tracee. if the tracee needs to call functions from
+To clarify, In most cases, rpc is started by the tracer, calling 
+functions inside the tracee. if a tracee need to call functions from
 the tracer, the tracer should choose a more general RPC such as *tarpc*,
 or *capnp*, and it can be done by abusing `LD_PRELOAD` which we've being
 using.
@@ -28,10 +28,10 @@ proper symbol resolving, this should be easy when tracer caught the ptrace
 exec event, or when applying `LD_PRELOAD`.
 
 There're limitations, such that the function should be C like functions,
-who doesnot depends on objects (i.e.: c++ class non-static functions). if
+who does not depends on objects (i.e.: c++ class non-static functions). if
 we can mangle function names in runtime, it would also make things easier,
 otherwise we'd have to hardcode demanged names, or call unmangled functions
-only (such as C functions). Since rust doesnot have a stable ABI (i.e.: how
+only (such as C functions). Since rust does not have a stable ABI (i.e.: how
  could we decode fat pointers or borrow call conventions) , we could
 just stick with C function calls only.
 
@@ -73,14 +73,15 @@ rpc next time, if not freed.
 Another challange is how would the rpc return, remember the tracee is in stopped
 state, the tracee must be resumed to do the actual rpc, we can either:
 
-* set return address to a breakpoint (`0xcc`) instruction
+## set return address to a breakpoint (`0xcc`) instruction
 
 We can resume, after the rpc finished, the `retq` instruction will hit the 
 breakpoint, so that the tracer can redirect control back to the original 
 state. This is like a synchronous rpc, we can also get return value back by
 inspecting `rax` register.
 
-* set return address to original `rip` of ptrace stops
+## set return address to original `rip` of ptrace stops
+
 We do not resume, the resume happens later by some ptrace state machine. after
 rpc finished, the `retq` instruction will hit the original `rip` and continue
 like nothing happened, because we also save/restore scratch registers. In this
