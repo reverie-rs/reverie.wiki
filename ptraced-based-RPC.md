@@ -73,7 +73,7 @@ rpc next time, if not freed.
 Another challange is how would the rpc return, remember the tracee is in stopped
 state, the tracee must be resumed to do the actual rpc, we can either:
 
-* set return address to a breakpoint (`0xcc) instruction
+* set return address to a breakpoint (`0xcc`) instruction
 
 We can resume, after the rpc finished, the `retq` instruction will hit the 
 breakpoint, so that the tracer can redirect control back to the original 
