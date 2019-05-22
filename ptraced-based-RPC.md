@@ -15,14 +15,14 @@ using.
 There're several things worth mentioning how a ptrace rpc should be
 implemented.
 
-## Remote call API
+# Remote call API
 The proposed api would be something like:
 
 ```rust
   fn rpc_call(func: u64, args: [u64; 6]) -> i64
 ```
 
-## resolving symbol/function address
+# resolving symbol/function address
 Since the symbols are from trace's address space, the tracer need to do
 proper symbol resolving, this should be easy when tracer caught the ptrace
 exec event, or when applying `LD_PRELOAD`.
@@ -35,7 +35,7 @@ only (such as C functions). Since rust doesnot have a stable ABI (i.e.: how
  could we decode fat pointers or borrow call conventions) , we could
 just stick with C function calls only.
 
-## Arguments passing
+# Arguments passing
 After we know the function address we're calling, we also need to pass
 arguments to the very function. The most straight forward way is to push
 the arguments passed from the tracer onto tracee's stack, by using
@@ -50,7 +50,7 @@ avoid, if they're pre-allocated during thread startup, such as `execvpe`,
 `fork`, `vfork`, or `clone`. but they must be local to the threads, because
 the tracer can run multiple threads even in the same process group.
 
-## Save/restore scratch registers
+# Save/restore scratch registers
 After we inject rpc calls, the register state to the tracee should be like 
 the injected function calls never happened. Which means the tracer have to
 save scratch (or caller-saved) registers, as well as *sse*/*avx* registers.
@@ -69,7 +69,7 @@ be focus on. After the rpc is done, we pop the saved registers, and switch
 back to the original stack pointer. We can re-use the allocated memory for 
 rpc next time, if not freed.
 
-## return to the tracer
+# return to the tracer
 Another challange is how would the rpc return, remember the tracee is in stopped
 state, the tracee must be resumed to do the actual rpc, we can either:
 
