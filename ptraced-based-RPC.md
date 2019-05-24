@@ -69,6 +69,13 @@ be focus on. After the rpc is done, we pop the saved registers, and switch
 back to the original stack pointer. We can re-use the allocated memory for 
 rpc next time, if not freed.
 
+# *x86_64* call convention
+The full *x86_64* call convention is quite complex, full details can be found in
+the *x86_64* [psABI](https://github.com/hjl-tools/x86-psABI/wiki/X86-psABI). It is
+quite complex to support the full call conventions, such as when passing structures
+by value, floating points, etc. For simplicity, we only supports passing up to 
+six arguments and assume all of them have a *INTEGER* type.
+
 # return to the tracer
 Another challange is how would the rpc return, remember the tracee is in stopped
 state, the tracee must be resumed to do the actual rpc, we can either:
@@ -89,3 +96,4 @@ case we don't get return value from `rax`, because there's no extra stops.
 However, it is possible to move the return value to some memory location. This
 way it more or less like `futures` used commonly in rust, the rpc thus is
 asynchronous.
+
