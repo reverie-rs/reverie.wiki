@@ -74,7 +74,7 @@ The full *x86_64* call convention is quite complex, full details can be found in
 the *x86_64* [psABI](https://github.com/hjl-tools/x86-psABI/wiki/X86-psABI). It is
 quite complex to support the full call conventions, such as when passing structures
 by value, floating points, etc. For simplicity, we only supports passing up to 
-six arguments and assume all of them have a *INTEGER* type.
+six arguments and assume all of them have *INTEGER* type.
 
 # return to the tracer
 Another challange is how would the rpc return, remember the tracee is in stopped
